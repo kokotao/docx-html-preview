@@ -1,18 +1,18 @@
 # @tauchun/docx-html-preview
 
-A reusable DOCX to HTML preview package for JavaScript, TypeScript, and Vue projects.
+一个可复用的 `DOCX -> HTML` 预览包，适用于 `JavaScript`、`TypeScript` 和 `Vue` 工程。
 
-`@tauchun/docx-html-preview` extracts the DOCX XML preview capability from the `SuperHermes` project and exposes a framework-agnostic API for engineering projects.
+`@tauchun/docx-html-preview` 从 `SuperHermes` 项目中抽离了 DOCX XML 预览能力，对外提供与框架无关的 API，方便在工程化项目中直接通过 `npm install` 安装使用。
 
-## Features
+## 功能特性
 
-- `npm install` ready
-- Works in plain JavaScript, TypeScript, and Vue projects
-- Supports `Blob`, `File`, `ArrayBuffer`, and `Uint8Array` inputs
-- Exposes both document-model parsing and direct DOM mounting APIs
-- Includes built-in preview styles via `styles.css`
+- 支持通过 `npm install` 直接安装
+- 支持 `JavaScript`、`TypeScript`、`Vue` 项目复用
+- 支持 `Blob`、`File`、`ArrayBuffer`、`Uint8Array` 作为输入
+- 同时提供“解析文档模型”和“直接挂载预览”两类 API
+- 内置基础样式文件 `styles.css`
 
-## Install
+## 安装
 
 ```bash
 npm install @tauchun/docx-html-preview
@@ -22,7 +22,7 @@ npm install @tauchun/docx-html-preview
 
 ### `parseDocx(input)`
 
-Parse a DOCX binary into a standard document model:
+将 DOCX 二进制内容解析为标准文档模型：
 
 ```ts
 import { parseDocx } from "@tauchun/docx-html-preview";
@@ -34,7 +34,7 @@ parsed.dispose();
 
 ### `renderToHtml(document, options?)`
 
-Render a parsed document model into an HTML string:
+将解析后的文档模型渲染为 HTML 字符串：
 
 ```ts
 import { parseDocx, renderToHtml } from "@tauchun/docx-html-preview";
@@ -46,7 +46,7 @@ parsed.dispose();
 
 ### `mountDocxPreview(container, input, options?)`
 
-Mount preview HTML directly into a DOM container:
+直接把预览内容挂载到 DOM 容器：
 
 ```ts
 import { mountDocxPreview } from "@tauchun/docx-html-preview";
@@ -58,9 +58,9 @@ const mounted = await mountDocxPreview(document.getElementById("preview")!, file
 mounted.destroy();
 ```
 
-## Usage
+## 使用示例
 
-### Plain JavaScript
+### 原生 JavaScript
 
 ```html
 <div id="preview"></div>
@@ -80,7 +80,7 @@ mounted.destroy();
 ### TypeScript
 
 ```ts
-import { mountDocxPreview, type DocxDocumentModel } from "@tauchun/docx-html-preview";
+import { mountDocxPreview } from "@tauchun/docx-html-preview";
 import "@tauchun/docx-html-preview/styles.css";
 
 const container = document.querySelector<HTMLDivElement>("#preview");
@@ -114,11 +114,17 @@ onBeforeUnmount(() => mounted?.destroy());
 </template>
 ```
 
-## Notes
+## 适用场景
 
-- This package currently targets browser-side preview flows.
-- Complex VML, WPS-specific layout, and some advanced floating-object cases may degrade gracefully rather than matching Word pixel-perfectly.
-- Use the returned `destroy()` or `dispose()` APIs to release object URLs after preview.
+- 前端浏览器侧 DOCX 预览
+- 工程化项目中的附件预览、知识库文档预览、后台管理系统文档查看
+- 需要自定义外层交互，但不希望自己处理 DOCX XML 解析细节的场景
+
+## 注意事项
+
+- 当前主要面向浏览器端预览场景
+- 复杂 `VML`、`WPS` 专有布局、部分高级浮动对象场景可能会降级展示，暂不承诺与 Word 完全像素级一致
+- 预览完成后，建议在合适时机调用返回对象上的 `destroy()` 或 `dispose()`，以释放内部生成的对象 URL
 
 ## License
 

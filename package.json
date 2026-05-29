@@ -6,6 +6,17 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kokotao/docx-html-preview.git"
+  },
+  "homepage": "https://github.com/kokotao/docx-html-preview#readme",
+  "bugs": {
+    "url": "https://github.com/kokotao/docx-html-preview/issues"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -20,6 +31,7 @@
   ],
   "scripts": {
     "build": "tsup && tsc -p tsconfig.build.json && node scripts/fix-dts.mjs && cp src/styles.css dist/styles.css",
+    "prepare": "npm run build",
     "prepack": "npm run build",
     "test": "vitest run"
   },
