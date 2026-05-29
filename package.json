@@ -1,0 +1,45 @@
+{
+  "name": "@tauchun/docx-html-preview",
+  "version": "0.0.1",
+  "description": "A reusable DOCX to HTML preview package for JavaScript, TypeScript, and Vue projects.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json && node scripts/fix-dts.mjs && cp src/styles.css dist/styles.css",
+    "prepack": "npm run build",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "docx",
+    "html",
+    "preview",
+    "word",
+    "typescript"
+  ],
+  "author": "Albert Luo",
+  "license": "MIT",
+  "dependencies": {
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.18",
+    "jsdom": "^26.1.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.3"
+  }
+}

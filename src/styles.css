@@ -1,0 +1,205 @@
+.docx-xml-preview {
+  display: flex;
+  justify-content: center;
+  padding: 8px 24px 24px;
+}
+
+.docx-xml-page {
+  position: relative;
+  max-width: 100%;
+  min-height: 78vh;
+  background: #fff;
+  border: 1px solid #dbe5f2;
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgba(25, 56, 103, 0.08);
+  overflow: hidden;
+}
+
+.docx-xml-flow {
+  min-height: 100%;
+}
+
+.docx-xml-page-structured {
+  overflow: auto;
+}
+
+.docx-xml-structured-flow {
+  position: relative;
+  z-index: 1;
+}
+
+.docx-xml-structured-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.docx-xml-structured-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 164px;
+  gap: 24px;
+  align-items: start;
+}
+
+.docx-xml-structured-main,
+.docx-xml-structured-aside,
+.docx-xml-structured-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.docx-xml-structured-section,
+.docx-xml-structured-section-title,
+.docx-xml-structured-image-card {
+  border: 1px solid #dbe5f2;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+}
+
+.docx-xml-structured-section {
+  padding: 14px 18px;
+}
+
+.docx-xml-structured-section-title {
+  padding: 10px 16px;
+  background: linear-gradient(90deg, #edf4ff 0%, #f8fbff 100%);
+}
+
+.docx-xml-structured-section-title p,
+.docx-xml-structured-section-title h1,
+.docx-xml-structured-section-title h2,
+.docx-xml-structured-section-title h3 {
+  margin: 0;
+  font-weight: 700;
+  color: #193867;
+}
+
+.docx-xml-structured-image-card {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.docx-xml-structured-image-card .docx-xml-image {
+  margin: 0;
+}
+
+.docx-xml-floating-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.docx-xml-page h1,
+.docx-xml-page h2,
+.docx-xml-page h3,
+.docx-xml-page h4,
+.docx-xml-page h5,
+.docx-xml-page h6,
+.docx-xml-page p {
+  margin-left: 0;
+  margin-right: 0;
+  color: #1f2937;
+  word-break: break-word;
+}
+
+.docx-xml-page h1 {
+  font-size: 30px;
+}
+
+.docx-xml-page h2 {
+  font-size: 26px;
+}
+
+.docx-xml-page h3 {
+  font-size: 22px;
+}
+
+.docx-xml-page p {
+  font-size: 16px;
+}
+
+@media (max-width: 960px) {
+  .docx-xml-structured-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.docx-xml-list-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-items: start;
+}
+
+.docx-xml-list-marker {
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.8;
+  text-align: right;
+  padding-right: 8px;
+}
+
+.docx-xml-list-content {
+  min-width: 0;
+}
+
+.docx-xml-table-wrap {
+  overflow-x: auto;
+  margin: 18px 0;
+}
+
+.docx-xml-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.docx-xml-table td {
+  border: 1px solid #cfd8e3;
+  padding: 10px 12px;
+  vertical-align: top;
+}
+
+.docx-xml-table td p:last-child,
+.docx-xml-table td h1:last-child,
+.docx-xml-table td h2:last-child,
+.docx-xml-table td h3:last-child,
+.docx-xml-table td h4:last-child,
+.docx-xml-table td h5:last-child,
+.docx-xml-table td h6:last-child {
+  margin-bottom: 0;
+}
+
+.docx-xml-link {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.docx-xml-image {
+  display: inline-block;
+  max-width: 100%;
+  margin: 8px 0;
+  object-fit: contain;
+}
+
+.docx-xml-floating-box,
+.docx-xml-floating-image {
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.docx-xml-floating-box {
+  overflow: visible;
+  background: transparent;
+}
+
+.docx-xml-page-break {
+  margin: 16px 0;
+  padding: 6px 10px;
+  border: 1px dashed #cfd8e3;
+  border-radius: 6px;
+  color: #64748b;
+  font-size: 12px;
+}
